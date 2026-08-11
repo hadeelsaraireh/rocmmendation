@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Course Details | CourseMatch</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/courses.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         Navigation
+    ========================== -->
+
+    <header class="main-header">
+
+        <nav class="navbar">
+
+            <a
+                href="/courses-page"
+                class="logo"
+            >
+                🎓 CourseMatch
+            </a>
+
+
+            <div class="nav-links">
+
+                <a
+                    href="/courses-page"
+                    class="nav-link"
+                >
+                    Courses
+                </a>
+
+
+                <a
+                    href="/recommendations-page"
+                    class="nav-link"
+                >
+                    Recommendations
+                </a>
+
+
+                <a
+                    href="/profile-page"
+                    class="nav-link"
+                >
+                    Profile
+                </a>
+
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         Main
+    ========================== -->
+
+    <main class="course-details-page">
+
+        <div class="course-details-container">
+
+
+            <!-- Back -->
+
+            <a
+                href="/courses-page"
+                class="back-link"
+            >
+                ← Back to Courses
+            </a>
+
+
+            <!-- =========================
+                 Loading
+            ========================== -->
+
+            <div
+                id="courseLoading"
+                class="loading"
+            >
+                Loading course...
+            </div>
+
+
+            <!-- =========================
+                 Error
+            ========================== -->
+
+            <div
+                id="courseError"
+                class="error-message"
+            ></div>
+
+
+            <!-- =========================
+                 Course Details
+            ========================== -->
+
+            <section
+                id="courseDetails"
+                class="course-details-card"
+                style="display: none;"
+            >
+
+
+                <!-- Header -->
+
+                <div class="course-details-header">
+
+                    <div class="course-details-icon">
+                        📚
+                    </div>
+
+
+                    <div>
+
+                        <p class="hero-label">
+                            COURSE DETAILS
+                        </p>
+
+
+                        <h1 id="courseTitle">
+                            Course Title
+                        </h1>
+
+
+                        <p id="courseInstructor">
+                            Instructor
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     Description
+                ========================== -->
+
+                <div class="course-section">
+
+                    <h2>
+                        About This Course
+                    </h2>
+
+
+                    <p id="courseDescription">
+                    </p>
+
+                </div>
+
+
+                <!-- =========================
+                     Skills
+                ========================== -->
+
+                <div class="course-section">
+
+                    <h2>
+                        Skill Requirements
+                    </h2>
+
+
+                    <div
+                        id="courseSkills"
+                        class="skill-tags"
+                    ></div>
+
+                </div>
+
+
+                <!-- =========================
+                     Instructor
+                ========================== -->
+
+                <div class="instructor-card">
+
+                    <h2>
+                        Instructor
+                    </h2>
+
+
+                    <p id="instructorName">
+                    </p>
+
+                </div>
+
+
+                <!-- =========================
+                     Enrollment
+                ========================== -->
+
+                <div class="enrollment-section">
+
+                    <h2>
+                        Course Enrollment
+                    </h2>
+
+
+                    <p>
+                        Ready to start this course?
+                    </p>
+
+
+                    <div
+                        id="enrollmentMessage"
+                        class="enrollment-message"
+                    ></div>
+
+
+                    <button
+                        type="button"
+                        id="enrollButton"
+                        class="enroll-button"
+                    >
+                        Enroll in Course
+                    </button>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         Footer
+    ========================== -->
+
+    <footer class="main-footer">
+
+        <p>
+            © 2026 CourseMatch. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JavaScript
+    ========================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/course-details.js') }}"
+    ></script>
+
+
+</body>
+
+</html>

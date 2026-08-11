@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Courses | Course Recommendation</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/static/css/courses.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         Navigation
+    ========================== -->
+
+    <header class="main-header">
+
+        <nav class="navbar">
+
+            <a
+                href="/courses-page"
+                class="logo"
+            >
+                🎓 CourseMatch
+            </a>
+
+
+            <div class="nav-links">
+
+                <a
+                    href="/courses-page"
+                    class="nav-link active"
+                >
+                    Courses
+                </a>
+
+                <a
+                    href="/recommendations-page"
+                    class="nav-link"
+                >
+                    Recommendations
+                </a>
+
+                <a
+                    href="/profile-page"
+                    class="nav-link"
+                >
+                    Profile
+                </a>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         Main Content
+    ========================== -->
+
+    <main>
+
+
+        <!-- =========================
+             Hero
+        ========================== -->
+
+        <section class="courses-hero">
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    LEARN • GROW • ACHIEVE
+                </p>
+
+                <h1>
+                    Discover Your Next Course
+                </h1>
+
+                <p>
+                    Explore courses and find the skills
+                    you need for your future.
+                </p>
+
+
+                <!-- Search -->
+
+                <form
+                    id="searchForm"
+                    class="search-form"
+                >
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search for courses..."
+                    >
+
+                    <button
+                        type="submit"
+                    >
+                        Search
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             Courses Container
+        ========================== -->
+
+        <section class="courses-container">
+
+
+            <!-- =========================
+                 Filters
+            ========================== -->
+
+            <div class="filter-bar">
+
+              <!-- =========================
+     Skill Dropdown
+========================== -->
+
+<div class="filter-group custom-filter">
+
+    <label>
+        Skill
+    </label>
+
+    <div
+        class="custom-dropdown"
+        id="skillDropdown"
+    >
+
+        <button
+            type="button"
+            class="dropdown-button"
+            id="skillButton"
+        >
+            <span id="skillButtonText">
+                All Skills
+            </span>
+
+            <span class="arrow">
+                ▼
+            </span>
+        </button>
+
+
+        <div
+            class="dropdown-menu"
+            id="skillMenu"
+        >
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value=""
+            >
+                All Skills
+            </button>
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="Python"
+            >
+                Python
+            </button>
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="Java"
+            >
+                Java
+            </button>
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="JavaScript"
+            >
+                JavaScript
+            </button>
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="SQL"
+            >
+                SQL
+            </button>
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="Data Analysis"
+            >
+                Data Analysis
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     Instructor
+========================== -->
+
+<div class="filter-group">
+
+    <label for="instructorFilter">
+        Instructor
+    </label>
+
+    <input
+        type="text"
+        id="instructorFilter"
+        placeholder="Instructor name"
+    >
+
+</div>
+
+
+<!-- =========================
+     Sort Dropdown
+========================== -->
+
+<div class="filter-group custom-filter">
+
+    <label>
+        Sort
+    </label>
+
+    <div
+        class="custom-dropdown"
+        id="sortDropdown"
+    >
+
+        <button
+            type="button"
+            class="dropdown-button"
+            id="sortButton"
+        >
+
+            <span id="sortButtonText">
+                Title
+            </span>
+
+            <span class="arrow">
+                ▼
+            </span>
+
+        </button>
+
+
+        <div
+            class="dropdown-menu"
+            id="sortMenu"
+        >
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="title"
+            >
+                Title
+            </button>
+
+            <button
+                type="button"
+                class="dropdown-option"
+                data-value="newest"
+            >
+                Newest
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     Apply
+========================== -->
+
+<button
+    type="button"
+    id="filterButton"
+    class="filter-button"
+>
+    Apply Filters
+</button>
+
+            </div>
+
+
+            <!-- =========================
+                 Results Header
+            ========================== -->
+
+            <div class="results-header">
+
+                <div>
+
+                    <h2>
+                        Available Courses
+                    </h2>
+
+                    <p id="courseCount">
+                        Loading courses...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 Loading
+            ========================== -->
+
+            <div
+                id="loading"
+                class="loading"
+            >
+                Loading courses...
+            </div>
+
+
+            <!-- =========================
+                 Error
+            ========================== -->
+
+            <div
+                id="errorMessage"
+                class="error-message"
+            ></div>
+
+
+            <!-- =========================
+                 Course Grid
+            ========================== -->
+
+            <section
+                id="courseGrid"
+                class="course-grid"
+            ></section>
+
+
+            <!-- =========================
+                 Empty State
+            ========================== -->
+
+            <div
+                id="emptyState"
+                class="empty-state"
+                style="display: none;"
+            >
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h3>
+                    No courses found
+                </h3>
+
+                <p>
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 Pagination
+            ========================== -->
+
+            <div
+                id="pagination"
+                class="pagination"
+            ></div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         Footer
+    ========================== -->
+
+    <footer class="main-footer">
+
+        <p>
+            © 2026 CourseMatch. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JavaScript
+    ========================== -->
+
+ <script src="{{ url_for('static', filename='js/courses.js') }}"></script>
+
+</body>
+
+</html>

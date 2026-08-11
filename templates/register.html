@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register | Course Recommendation</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/auth.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="auth-page">
+
+        <section class="auth-card register-card">
+
+            <header class="auth-header">
+
+                <div class="logo-icon">
+                    🎓
+                </div>
+
+                <h1>Create Account</h1>
+
+                <p>
+                    Create your profile and tell us
+                    about your skills.
+                </p>
+
+            </header>
+
+
+            <form
+                id="registerForm"
+                class="auth-form"
+            >
+
+                <!-- Username -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+
+                <!-- Age -->
+
+                <div class="form-group">
+
+                    <label for="age">
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        name="age"
+                        min="1"
+                        max="100"
+                        placeholder="Enter your age"
+                    >
+
+                </div>
+
+
+                <!-- Major -->
+
+                <div class="form-group">
+
+                    <label for="major">
+                        Major
+                    </label>
+
+                    <input
+                        type="text"
+                        id="major"
+                        name="major"
+                        placeholder="e.g. Software Engineering"
+                    >
+
+                </div>
+
+
+                <!-- Skills -->
+
+                <div class="skills-section">
+
+                    <h3>Your Skills</h3>
+
+                    <p class="section-description">
+                        Select your skills and proficiency level.
+                    </p>
+
+
+                    <div class="skill-item">
+
+                        <label class="skill-option">
+
+                            <input
+                                type="checkbox"
+                                name="skills"
+                                value="Python"
+                            >
+
+                            <span>Python</span>
+
+                        </label>
+
+
+                        <select
+                            name="proficiency_Python"
+                            class="proficiency"
+                        >
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <label class="skill-option">
+
+                            <input
+                                type="checkbox"
+                                name="skills"
+                                value="Java"
+                            >
+
+                            <span>Java</span>
+
+                        </label>
+
+
+                        <select
+                            name="proficiency_Java"
+                            class="proficiency"
+                        >
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <label class="skill-option">
+
+                            <input
+                                type="checkbox"
+                                name="skills"
+                                value="JavaScript"
+                            >
+
+                            <span>JavaScript</span>
+
+                        </label>
+
+
+                        <select
+                            name="proficiency_JavaScript"
+                            class="proficiency"
+                        >
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <label class="skill-option">
+
+                            <input
+                                type="checkbox"
+                                name="skills"
+                                value="Data Analysis"
+                            >
+
+                            <span>Data Analysis</span>
+
+                        </label>
+
+
+                        <select
+                            name="proficiency_Data Analysis"
+                            class="proficiency"
+                        >
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="skill-item">
+
+                        <label class="skill-option">
+
+                            <input
+                                type="checkbox"
+                                name="skills"
+                                value="SQL"
+                            >
+
+                            <span>SQL</span>
+
+                        </label>
+
+
+                        <select
+                            name="proficiency_SQL"
+                            class="proficiency"
+                        >
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Message -->
+
+                <p
+                    id="registerMessage"
+                    class="message"
+                ></p>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="registerButton"
+                >
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <footer class="auth-footer">
+
+                <p>
+
+                    Already have an account?
+
+                    <a href="/login-page">
+                        Login
+                    </a>
+
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <script src="/static/js/auth.js"></script>
+
+</body>
+
+</html>

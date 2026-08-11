@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile | CourseMatch</title>
+
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="/static/css/courses.css"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           EMAIL READ ONLY
+        ===================================================== */
+
+        .readonly-field {
+            display: block;
+
+            margin-top: 6px;
+
+            font-size: 12px;
+
+            color: #64748b;
+        }
+
+
+        #email {
+            background: #f1f5f9;
+
+            cursor: not-allowed;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header class="main-header">
+
+        <nav class="navbar">
+
+            <a
+                href="/courses-page"
+                class="logo"
+            >
+                🎓 CourseMatch
+            </a>
+
+
+            <div class="nav-links">
+
+                <a
+                    href="/courses-page"
+                    class="nav-link"
+                >
+                    Courses
+                </a>
+
+
+                <a
+                    href="/recommendations-page"
+                    class="nav-link"
+                >
+                    Recommendations
+                </a>
+
+
+                <a
+                    href="/profile-page"
+                    class="nav-link active"
+                >
+                    Profile
+                </a>
+
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="profile-page">
+
+        <div class="profile-container">
+
+
+            <!-- PAGE HEADER -->
+
+            <section class="profile-header">
+
+                <div>
+
+                    <p class="hero-label">
+                        MY ACCOUNT
+                    </p>
+
+
+                    <h1>
+                        My Profile
+                    </h1>
+
+
+                    <p>
+                        Manage your personal information
+                        and skills.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOADING -->
+
+            <div
+                id="profileLoading"
+                class="loading"
+            >
+                Loading profile...
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="profileError"
+                class="error-message"
+            ></div>
+
+
+            <!-- SUCCESS -->
+
+            <div
+                id="profileSuccess"
+                class="success-message"
+            ></div>
+
+
+            <!-- PROFILE CONTENT -->
+
+            <div
+                id="profileContent"
+                style="display: none;"
+            >
+
+
+                <!-- =========================
+                     PERSONAL INFORMATION
+                ========================== -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h2>
+                                Personal Information
+                            </h2>
+
+
+                            <p>
+                                Update your account information.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="editProfileButton"
+                            class="secondary-button"
+                        >
+                            Edit Profile
+                        </button>
+
+                    </div>
+
+
+                    <form
+                        id="profileForm"
+                        class="profile-form"
+                    >
+
+
+                        <!-- USERNAME -->
+
+                        <div class="form-group">
+
+                            <label for="username">
+                                Username
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                disabled
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email
+                            </label>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                readonly
+                                required
+                            >
+
+
+                            <small class="readonly-field">
+                                Email cannot be changed.
+                            </small>
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <!-- AGE -->
+
+                        <div class="form-group">
+
+                            <label for="age">
+                                Age
+                            </label>
+
+
+                            <input
+                                type="number"
+                                id="age"
+                                name="age"
+                                disabled
+                                min="1"
+                            >
+
+                        </div>
+
+
+                        <!-- MAJOR -->
+
+                        <div class="form-group">
+
+                            <label for="major">
+                                Major
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="major"
+                                name="major"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <!-- SAVE BUTTONS -->
+
+                        <div
+                            id="profileActions"
+                            class="profile-actions"
+                            style="display: none;"
+                        >
+
+                            <button
+                                type="submit"
+                                id="saveProfileButton"
+                                class="primary-button"
+                            >
+                                Save Changes
+                            </button>
+
+
+                            <button
+                                type="button"
+                                id="saveFullProfileButton"
+                                class="secondary-button"
+                            >
+                                Save Full Profile
+                            </button>
+
+
+                            <button
+                                type="button"
+                                id="cancelEditButton"
+                                class="secondary-button"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- =========================
+                     MY SKILLS
+                ========================== -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h2>
+                                My Skills
+                            </h2>
+
+
+                            <p>
+                                Your skills and proficiency levels.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="skillsList"
+                        class="profile-skills"
+                    ></div>
+
+
+                    <div
+                        id="noSkills"
+                        class="empty-state"
+                        style="display: none;"
+                    >
+
+                        <div class="empty-icon">
+                            🛠️
+                        </div>
+
+
+                        <h3>
+                            No skills added yet
+                        </h3>
+
+
+                        <p>
+                            Add skills to get better
+                            course recommendations.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     MY ENROLLED COURSES
+                ========================== -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h2>
+                                My Enrolled Courses
+                            </h2>
+
+
+                            <p>
+                                Courses you are currently enrolled in.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Loading -->
+
+                    <div
+                        id="enrollmentLoading"
+                        class="loading"
+                    >
+                        Loading enrolled courses...
+                    </div>
+
+
+                    <!-- Error -->
+
+                    <div
+                        id="enrollmentError"
+                        class="error-message"
+                    ></div>
+
+
+                    <!-- Courses -->
+
+                    <div
+                        id="enrolledCourses"
+                        class="enrolled-courses"
+                    ></div>
+
+
+                    <!-- Empty -->
+
+                    <div
+                        id="noEnrollments"
+                        class="empty-state"
+                        style="display: none;"
+                    >
+
+                        <div class="empty-icon">
+                            📚
+                        </div>
+
+
+                        <h3>
+                            No enrolled courses
+                        </h3>
+
+
+                        <p>
+                            You are not enrolled in any courses yet.
+                        </p>
+
+
+                        <a
+                            href="/courses-page"
+                            class="primary-button"
+                        >
+                            Browse Courses
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     ACCOUNT INFORMATION
+                ========================== -->
+
+                <section class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h2>
+                                Account Information
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-info-grid">
+
+
+                        <div class="account-info-item">
+
+                            <span>
+                                Member Since
+                            </span>
+
+
+                            <strong id="memberSince">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="account-info-item">
+
+                            <span>
+                                Last Updated
+                            </span>
+
+
+                            <strong id="lastUpdated">
+                                -
+                            </strong>
+
+                        </div>
+
+
+                        <div class="account-info-item">
+
+                            <span>
+                                Number of Skills
+                            </span>
+
+
+                            <strong id="skillCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================
+                     DANGER ZONE
+                ========================== -->
+
+                <section class="profile-card danger-zone">
+
+                    <div class="profile-card-header">
+
+                        <div>
+
+                            <h2>
+                                Delete Account
+                            </h2>
+
+
+                            <p>
+                                This will deactivate your account.
+                                Your data will not be permanently
+                                removed.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="deleteAccountButton"
+                        class="delete-button"
+                    >
+                        Delete My Account
+                    </button>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="main-footer">
+
+        <p>
+            © 2026 CourseMatch. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script
+        src="/static/js/profile.js"
+    ></script>
+
+
+</body>
+
+</html>

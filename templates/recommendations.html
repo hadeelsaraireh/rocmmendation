@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Recommendations | CourseMatch</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/static/css/courses.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header class="main-header">
+
+        <nav class="navbar">
+
+            <a
+                href="/courses-page"
+                class="logo"
+            >
+                🎓 CourseMatch
+            </a>
+
+
+            <div class="nav-links">
+
+                <a
+                    href="/courses-page"
+                    class="nav-link"
+                >
+                    Courses
+                </a>
+
+
+                <a
+                    href="/recommendations-page"
+                    class="nav-link active"
+                >
+                    Recommendations
+                </a>
+
+
+                <a
+                    href="/profile-page"
+                    class="nav-link"
+                >
+                    Profile
+                </a>
+
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="recommendations-page">
+
+        <div class="recommendations-container">
+
+
+            <!-- =================================================
+                 HEADER
+            ================================================== -->
+
+            <section class="recommendations-header">
+
+                <p class="hero-label">
+                    PERSONALIZED FOR YOU
+                </p>
+
+                <h1>
+                    Recommended Courses
+                </h1>
+
+                <p>
+                    Courses selected based on your skills
+                    and interests.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 REFRESH
+            ================================================== -->
+
+            <div class="recommendations-actions">
+
+                <button
+                    type="button"
+                    id="refreshRecommendations"
+                    class="primary-button"
+                >
+                    Refresh Recommendations
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 LOADING
+            ================================================== -->
+
+            <div
+                id="recommendationLoading"
+                class="loading"
+            >
+                Finding the best courses for you...
+            </div>
+
+
+            <!-- =================================================
+                 ERROR
+            ================================================== -->
+
+            <div
+                id="recommendationError"
+                class="error-message"
+            ></div>
+
+
+            <!-- =================================================
+                 EMPTY
+            ================================================== -->
+
+            <div
+                id="recommendationEmpty"
+                class="empty-state"
+                style="display: none;"
+            >
+
+                <div class="empty-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    No recommendations yet
+                </h3>
+
+                <p>
+                    Add skills to your profile to get
+                    personalized course recommendations.
+                </p>
+
+                <a
+                    href="/profile-page"
+                    class="primary-button"
+                >
+                    Go to Profile
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 RESULTS
+            ================================================== -->
+
+            <section
+                id="recommendationGrid"
+                class="course-grid"
+            ></section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="main-footer">
+
+        <p>
+            © 2026 CourseMatch. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="/static/js/recommendations.js"
+    ></script>
+
+
+</body>
+
+</html>
